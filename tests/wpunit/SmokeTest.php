@@ -81,11 +81,9 @@ class SmokeTest extends AddonTestCase {
 	}
 
 	/**
-	 * WPUM starts on plugins_loaded at priority 0 and the addon starts from inside that, so its
-	 * own plugins_loaded hook at priority 0 is added too late to run, and WordPress never learns
-	 * where the addon's translations are. WPUM's own domain is the control.
-	 *
-	 * @group known-bug
+	 * WPUM starts the addon inside its own plugins_loaded callback, so the addon loads its text
+	 * domain on init, which tells WordPress where the addon's translations are. WP User Manager
+	 * 2.10.13 dropped load_plugin_textdomain(), so its domain is no longer a control here.
 	 */
 	public function test_the_text_domain_loads_while_wordpress_boots() {
 		global $wp_textdomain_registry;
@@ -94,7 +92,6 @@ class SmokeTest extends AddonTestCase {
 		$prop->setAccessible( true );
 		$paths = $prop->getValue( $wp_textdomain_registry );
 
-		$this->assertArrayHasKey( 'wp-user-manager', $paths );
 		$this->assertArrayHasKey( 'wpum-recaptcha', $paths );
 	}
 }
