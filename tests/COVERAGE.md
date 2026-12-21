@@ -21,7 +21,6 @@ them: `codecept run wpunit -g known-bug` or `npx playwright test --grep @known-b
 
 | Bug | Test |
 |---|---|
-| The text domain never loads: the `plugins_loaded` hook at priority 0 is added while priority 0 is already running | `SmokeTest::test_the_text_domain_loads_while_wordpress_boots` |
 | The settings never link to Google's keys page: the URL goes to `sprintf()`, but the text has no `%s` | `SettingsTest::test_the_descriptions_link_to_google` |
 
 Behaviour that's pinned by a passing test but may not be what's wanted:
@@ -49,7 +48,7 @@ Not tested anywhere:
 | Its own files and the `WPPost` request method load | ✅ | |
 | The `.pot` file ships with the addon | ✅ | |
 | Stands aside when the Pro addon is active, and says so | ✅ | |
-| Text domain loads | 🐞 | |
+| Text domain loads | ✅ | |
 
 ## The widget
 
