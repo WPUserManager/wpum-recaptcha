@@ -88,6 +88,9 @@ class SmokeTest extends AddonTestCase {
 	public function test_the_text_domain_loads_while_wordpress_boots() {
 		global $wp_textdomain_registry;
 
+		// get_plugin_data() with translation on also registers the folder, so check the hook as well.
+		$this->assertSame( 0, has_action( 'init', array( WPUMR(), 'load_textdomain' ) ) );
+
 		$prop = new \ReflectionProperty( $wp_textdomain_registry, 'custom_paths' );
 		$prop->setAccessible( true );
 		$paths = $prop->getValue( $wp_textdomain_registry );
